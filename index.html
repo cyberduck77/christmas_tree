@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, my love</title>
+<meta name="claude:search" content="An animated Christmas card made with HTML and CSS. A snow globe holds a large twinkling tree with falling snow, and dragging a cord hangs four lettered baubles on it.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Oleo+Script+Swash+Caps:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14214a;--glow:#34487f;--snow:#fff;--pine:#1f7a5a;--berry:#d93a54;--gold:#ffd36b;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;text-align:center;font-family:Nunito,sans-serif;color:var(--snow);background:radial-gradient(circle at 50% 35%,var(--glow),var(--sky) 70%) var(--sky)}
+h1{margin:0;font:400 clamp(2.4rem,11vw,4rem)/1.1 "Great Vibes",cursive;color:var(--gold)}
+.globe{position:relative;width:min(86vw,400px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(#0c1538,#3c5796);border:3px solid #cfe0ff88;box-shadow:inset -18px -12px 40px #fff3,0 0 50px #9dbbff55}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;border-radius:50%;background:var(--snow)}
+.tree{position:absolute;inset:11% 14% 14%;background:var(--pine);clip-path:polygon(50% 0,72% 30%,62% 30%,85% 62%,72% 62%,100% 94%,0 94%,28% 62%,15% 62%,38% 30%,28% 30%)}
+.trunk{position:absolute;left:46%;width:8%;bottom:12%;height:8%;background:#70462c}
+.star{position:absolute;left:50%;top:3%;translate:-50%;font-size:2.8rem;color:var(--gold);animation:pulse 1.6s infinite alternate}
+.tree i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--c,var(--gold));box-shadow:0 0 10px 3px var(--c,var(--gold));animation:blink 1.4s var(--d,0s) infinite alternate}
+.snow{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 3px,#0000 4px),radial-gradient(circle,#fffc 2px,#0000 3px),radial-gradient(circle,#fff9 1.5px,#0000 2.5px);background-size:80px 160px,64px 80px,40px 40px;animation:fall 8s linear infinite}
+.stand{width:min(56vw,220px);height:44px;margin-top:-26px;position:relative;background:var(--berry);border-radius:8px 8px 18px 18px;border-top:6px solid var(--gold)}
+.scene{position:relative}
+.snow{pointer-events:none}
+.ball{position:absolute;width:15%;aspect-ratio:1;translate:-50% 0;border-radius:50%;display:grid;place-items:center;font:700 clamp(1.9rem,9vw,2.7rem)/1 "Oleo Script Swash Caps",cursive;color:#fff;text-shadow:0 2px 3px #0008;background:radial-gradient(circle at 32% 28%,#fff9,var(--b) 40%,#0006 130%),var(--b);box-shadow:0 4px 10px #0007;z-index:2;margin:0;opacity:0;translate:-50% -100vh;transform-origin:50% -20%;transition:translate .7s ease-in,opacity .3s .4s}
+.ball::before{content:"";position:absolute;top:-14%;width:24%;height:17%;background:var(--gold);border-radius:3px}
+.on .ball{opacity:1;translate:-50% 0;transition:translate 1.3s cubic-bezier(.34,1.35,.64,1) var(--w),opacity .2s var(--w);animation:swing 2s ease-in-out calc(var(--w) + 1.3s) infinite alternate}
+body{overflow-x:hidden;padding-top:120px}
+.cord{position:fixed;z-index:5;left:50%;translate:-50% 0;top:0;width:44px;height:calc(70px + env(safe-area-inset-top,0px) + var(--p,0px));padding:0;border:0;background:none;cursor:grab;touch-action:none;transition:height .4s cubic-bezier(.3,2,.5,1)}
+.cord::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);background:var(--gold)}
+.cord::after{content:"";box-sizing:border-box;position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;width:34px;height:34px;border-radius:50%;background:var(--berry);border:3px solid var(--gold)}
+.cord.drag{cursor:grabbing;transition:none}
+@keyframes swing{from{rotate:-7deg}to{rotate:7deg}}
+.lights{position:fixed;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.55;background-image:radial-gradient(circle,#ff5fa2 0 9px,#0000 20px),radial-gradient(circle,#5fd8ff 0 7px,#0000 17px),radial-gradient(circle,#ffd36b 0 6px,#0000 15px),radial-gradient(circle,#a67bff 0 8px,#0000 18px);background-size:190px 170px,230px 210px,150px 190px,270px 250px;background-position:0 0,60px 90px,110px 30px,30px 150px;animation:spin 40s linear infinite}
+.disco{position:fixed;left:18px;top:0;width:64px;padding-top:34px;z-index:4;pointer-events:none;background:linear-gradient(#cfd8ee,#cfd8ee) center top/2px 36px no-repeat}
+.disco div{height:64px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#fff0 30%,#000a 85%),repeating-linear-gradient(0deg,#0006 0 1px,#0000 1px 8px),repeating-linear-gradient(90deg,#e8f0ff 0 8px,#8fa3d0 8px 16px,#ffb3da 16px 24px,#9be7ff 24px 32px);box-shadow:0 0 24px 6px #bcd2ff66;animation:turn 1.6s linear infinite}
+.lights{opacity:0;transition:opacity 1s}
+.disco{translate:0 -120%;transition:translate 1.2s cubic-bezier(.34,1.4,.64,1)}
+body:has(.on) .lights{opacity:.55}
+body:has(.on) .disco{translate:0 0}
+.song{visibility:hidden;color:var(--snow);background:var(--berry);border:2px solid var(--gold);border-radius:30px;padding:10px 22px;font-weight:700;text-decoration:none;position:relative;z-index:4}
+body:has(.on) .song{visibility:visible}
+.wish{max-width:22ch;margin:0;font:700 1.6rem/1.5 "Dancing Script",cursive;color:var(--gold);opacity:0;transition:opacity .5s;position:relative;z-index:4;text-shadow:0 2px 6px #000a}
+body:has(.on) .wish{opacity:1;transition:opacity 1.5s 3s}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.show .photo{opacity:0.5}
+.show .ball{visibility:hidden}
+.globe{cursor:pointer}
+@keyframes spin{to{rotate:360deg}}
+@keyframes turn{to{background-position:0 0,0 0,32px 0}}
+@keyframes fall{to{background-position:80px 160px,-64px 160px,40px 160px}}
+@keyframes blink{to{opacity:.25}}
+@keyframes pulse{to{scale:1.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Merry Christmas, my love</h1>
+<div class="scene">
+<div class="globe" tabindex="0" role="button" aria-label="Snow globe. Tap to switch between the tree and the photo">
+  <div class="ground"></div><div class="trunk"></div>
+  <div class="tree">
+    <i style="left:47%;top:17%"></i>
+    <i style="left:38%;top:37%;--c:#ff6b81;--d:.4s"></i>
+    <i style="left:57%;top:45%;--c:#7fd8ff;--d:.9s"></i>
+    <i style="left:30%;top:66%;--c:#7fd8ff;--d:.2s"></i>
+    <i style="left:49%;top:72%;--c:#ff6b81;--d:1.1s"></i>
+    <i style="left:68%;top:80%;--d:.6s"></i>
+    <i style="left:18%;top:85%;--c:#ff6b81;--d:.8s"></i>
+  </div>
+  <div class="star">★</div>
+  <img class="photo" src="photo.jpg" alt="">
+  <div class="snow"></div>
+</div>
+  <b class="ball" style="left:39%;top:35%;--b:#d93a54;--w:0s">T</b>
+  <b class="ball" style="left:61%;top:43%;--b:#2f7fd8;--w:.25s">R</b>
+  <b class="ball" style="left:36%;top:60%;--b:#8e4fc4;--w:.5s">A</b>
+  <b class="ball" style="left:63%;top:66%;--b:#d98a12;--w:.75s">M</b>
+</div>
+<div class="lights" aria-hidden="true"></div>
+<div class="disco" aria-hidden="true"><div></div></div>
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+<button class="cord" aria-label="Pull the cord to drop or remove the baubles"></button>
+<div class="stand"></div>
+<p class="wish" lang="vi">Đông này nhớ vợ iu quá trời! Hi vọng ông già noel sẽ đưa vợ về với tồng!</p>
+<script>
+const globe=document.querySelector('.globe'),photo=document.querySelector('.photo');
+globe.onclick=()=>{if(photo.naturalWidth)document.querySelector('.scene').classList.toggle('show')};
+globe.onkeydown=e=>{if(e.key==='Enter')globe.click()};
+const cord=document.querySelector('.cord'),scene=document.querySelector('.scene');
+let start=null,pulled=0;
+const song=document.getElementById('song');
+const toggle=()=>{if(scene.classList.toggle('on'))song.play().catch(()=>{});else song.pause();confetti()};
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const colors=['#ffd36b','#d93a54','#2fbf7f','#7fd8ff','#fff','#c98bff'];
+  for(let i=0;i<120;i++){
+    const p=document.createElement('span');
+    p.style.cssText=`position:fixed;left:50%;top:-12px;width:8px;height:${8+Math.random()*8}px;z-index:4;pointer-events:none;background:${colors[i%6]}`;
+    document.body.append(p);
+    const x=(Math.random()-.5)*innerWidth, y=innerHeight*(.15+Math.random()*.45), r=Math.random()*720-360;
+    p.animate([
+      {transform:'translate(0,0)',opacity:1,easing:'cubic-bezier(.1,.8,.3,1)'},
+      {transform:`translate(${x}px,${y}px) rotate(${r}deg)`,opacity:1,offset:.35,easing:'ease-in'},
+      {transform:`translate(${x*1.15}px,${innerHeight+40}px) rotate(${r*3}deg) rotateX(720deg)`,opacity:.8}
+    ],{duration:2200+Math.random()*1800,delay:Math.random()*200,fill:'backwards'}).onfinish=()=>p.remove();
+  }
+}
+cord.onpointerdown=e=>{start=e.clientY;pulled=0;cord.setPointerCapture(e.pointerId);cord.classList.add('drag')};
+cord.onpointermove=e=>{if(start===null)return;pulled=Math.max(0,Math.min(90,e.clientY-start));cord.style.setProperty('--p',pulled+'px')};
+cord.onpointerup=cord.onpointercancel=()=>{if(start===null)return;if(pulled>40)toggle();start=null;cord.classList.remove('drag');cord.style.removeProperty('--p')};
+cord.onclick=e=>{if(e.detail===0)toggle()};
+</script>
+</body>
+</html>
